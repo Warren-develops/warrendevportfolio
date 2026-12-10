@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warren Adrian | Developer & Creator</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Devicon for Official Programming Language & Tool Icons -->
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#09090b',
+                        void: '#030305',
+                        slateDark: '#121217',
+                        purpleGlow: '#7c3aed',
+                        violetNeon: '#c084fc',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Cyberpunk-Minimalist Aesthetics & Glassmorphism -->
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7c3aed;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-nav {
+            background: rgba(9, 9, 11, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(24, 24, 27, 0.7) 0%, rgba(15, 15, 19, 0.85) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(124, 58, 237, 0.18);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(192, 132, 252, 0.5);
+            box-shadow: 0 0 25px rgba(124, 58, 237, 0.2);
+            transform: translateY(-4px);
+        }
+
+        /* Subtle Background Grid */
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+        }
+
+        /* Typing Cursor */
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Glowing Text */
+        .text-glow {
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
+        }
+
+        /* Custom Progress Bar Shimmer */
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #6d28d9 0%, #9333ea 50%, #c084fc 100%);
+            box-shadow: 0 0 10px rgba(147, 51, 234, 0.5);
+        }
+
+        /* Sleek Horizontal Scrollbar for Category Project Rows */
+        .category-row-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        .category-row-scroll::-webkit-scrollbar-track {
+            background: rgba(24, 24, 27, 0.5);
+            border-radius: 999px;
+        }
+        .category-row-scroll::-webkit-scrollbar-thumb {
+            background: rgba(124, 58, 237, 0.45);
+            border-radius: 999px;
+        }
+        .category-row-scroll::-webkit-scrollbar-thumb:hover {
+            background: #9333ea;
+        }
+    </style>
+
+    <!-- Libraries via CDN -->
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="antialiased selection:bg-purple-600 selection:text-white cyber-grid">
+
+    <!-- ==================== 1. STICKY GLASSMORPHIC NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#hero" class="flex items-center space-x-2 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-purple-600 to-violet-900 flex items-center justify-center border border-purple-400/30 group-hover:shadow-[0_0_15px_rgba(147,51,234,0.6)] transition-all">
+                        <span class="font-mono font-bold text-white text-lg">W</span>
+                    </div>
+                    <span class="font-mono font-bold text-lg tracking-tight text-white">
+                        warren<span class="text-purple-400">.dev</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm font-medium text-zinc-300 hover:text-purple-400 transition-colors">About</a>
+                    <a href="#skills" class="text-sm font-medium text-zinc-300 hover:text-purple-400 transition-colors">Skills</a>
+                    <a href="#projects" class="text-sm font-medium text-zinc-300 hover:text-purple-400 transition-colors">Projects</a>
+                    <a href="#tools" class="text-sm font-medium text-zinc-300 hover:text-purple-400 transition-colors">Tools</a>
+                    <a href="#socials" class="px-4 py-2 rounded-lg bg-purple-600/20 border border-purple-500/40 text-purple-300 hover:bg-purple-600 hover:text-white text-sm font-medium transition-all shadow-[0_0_15px_rgba(124,58,237,0.2)]">
+                        Socials
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800/60 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950/95 border-b border-purple-900/40 px-4 pt-2 pb-4 space-y-2">
+            <a href="#about" class="block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:text-purple-400 hover:bg-zinc-900">About</a>
+            <a href="#skills" class="block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:text-purple-400 hover:bg-zinc-900">Skills</a>
+            <a href="#projects" class="block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:text-purple-400 hover:bg-zinc-900">Projects</a>
+            <a href="#tools" class="block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:text-purple-400 hover:bg-zinc-900">Tools</a>
+            <a href="#socials" class="block px-3 py-2 rounded-lg text-base font-medium text-purple-400 hover:bg-zinc-900">Socials</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION WITH THREE.JS ==================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <!-- Three.js Interactive Canvas Container -->
+        <div id="three-canvas-container" class="absolute inset-0 z-0 opacity-85"></div>
+        
+        <!-- Ambient Radial Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-700/20 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-purple-950/60 border border-purple-500/30 text-purple-300 text-xs font-mono mb-6 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span>
+                <span>SYSTEM ONLINE // 5 YEARS CODING EXPERIENCE</span>
+            </div>
+
+            <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight text-white mb-4">
+                Hi, I'm <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-violet-300 to-fuchsia-400 text-glow">Warren Adrian</span>
+            </h1>
+
+            <!-- Dynamic Typing Effect -->
+            <div class="h-10 sm:h-12 flex items-center justify-center mb-6">
+                <p class="text-xl sm:text-3xl font-mono text-zinc-300">
+                    &gt; <span id="typing-text" class="text-purple-400 font-semibold"></span><span class="cursor-blink text-purple-400">_</span>
+                </p>
+            </div>
+
+            <p class="max-w-2xl mx-auto text-zinc-400 text-base sm:text-lg mb-10 leading-relaxed">
+                Building interactive worlds, full-stack web apps, native mobile software, intelligent AI agents, and autonomous robotics from concept to deployment.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-violet-700 hover:from-purple-500 hover:to-violet-600 text-white font-semibold shadow-[0_0_25px_rgba(124,58,237,0.45)] transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                    <span>Explore 20+ Projects</span>
+                </a>
+                <a href="#about" class="w-full sm:w-auto px-8 py-3.5 rounded-xl glass-card text-zinc-200 hover:text-white font-semibold flex items-center justify-center gap-2">
+                    <i data-lucide="terminal" class="w-5 h-5 text-purple-400"></i>
+                    <span>Developer Profile</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <a href="#about" aria-label="Scroll to About" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-zinc-500 hover:text-purple-400 transition-colors animate-bounce">
+            <i data-lucide="chevrons-down" class="w-7 h-7"></i>
+        </a>
+    </section>
+
+    <!-- ==================== 2. ABOUT ME / BIO SECTION ==================== -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center text-center mb-14">
+                <span class="text-purple-400 font-mono text-sm tracking-wider uppercase mb-2">// 01. IDENTITY</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">Developer Profile</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-violet-400 rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Structured Personal Details Card (Non-JSON) -->
+                <div class="lg:col-span-7 glass-card rounded-2xl overflow-hidden flex flex-col">
+                    <!-- Card Header -->
+                    <div class="bg-zinc-900/90 px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-purple-500 shadow-[0_0_8px_#a855f7]"></span>
+                            <span class="font-mono text-xs uppercase tracking-wider text-purple-300">Personal Specifications</span>
+                        </div>
+                        <i data-lucide="user-check" class="w-4 h-4 text-purple-400"></i>
+                    </div>
+
+                    <!-- Clean Key-Value Grid -->
+                    <div class="p-6 sm:p-8 flex-grow flex flex-col justify-center">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/90 flex items-center space-x-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-purple-950/80 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                                    <i data-lucide="id-card" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500">Full Name</span>
+                                    <span class="text-white font-semibold text-sm sm:text-base">Warren Adrian</span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/90 flex items-center space-x-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-purple-950/80 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500">Age &amp; D.O.B</span>
+                                    <span class="text-white font-semibold text-sm sm:text-base">14 (6th June 2012)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/90 flex items-center space-x-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-purple-950/80 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                                    <i data-lucide="user" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500">Gender</span>
+                                    <span class="text-white font-semibold text-sm sm:text-base">Male</span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/90 flex items-center space-x-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-purple-950/80 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                                    <i data-lucide="heart" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500">Sexuality</span>
+                                    <span class="text-white font-semibold text-sm sm:text-base">Straight</span>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-2 p-4 rounded-xl bg-gradient-to-r from-purple-950/50 to-zinc-900/70 border border-purple-500/30 flex items-center space-x-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-purple-600/20 border border-purple-500/40 flex items-center justify-center text-purple-300 shrink-0">
+                                    <i data-lucide="terminal" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-mono uppercase tracking-wider text-purple-300">Coding Experience</span>
+                                    <span class="text-white font-semibold text-sm sm:text-base">Coding for 5 years</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Structured Profile Highlights Card -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+                    <div class="glass-card rounded-2xl p-6 sm:p-8 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center space-x-4 mb-6">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-600 via-violet-700 to-indigo-900 p-0.5 shadow-lg">
+                                    <div class="w-full h-full bg-zinc-950 rounded-[14px] flex items-center justify-center">
+                                        <i data-lucide="code-2" class="w-8 h-8 text-purple-400"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">Warren Adrian</h3>
+                                    <p class="text-sm text-purple-400 font-mono">Full-Stack &amp; Systems Creator</p>
+                                </div>
+                            </div>
+
+                            <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6">
+                                Started coding at age 9 and never looked back. Over the past <span class="text-purple-400 font-semibold">5 years</span>, I've explored everything from crafting 2D/3D worlds in Godot and building Android utilities to wiring microcontrollers and training AI models.
+                            </p>
+                        </div>
+
+                        <!-- Core Disciplines Badges -->
+                        <div>
+                            <span class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-3">Core Disciplines</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-lg bg-purple-950/70 border border-purple-500/30 text-purple-300 text-xs font-medium flex items-center gap-1.5">
+                                    <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i> Game Making
+                                </span>
+                                <span class="px-3 py-1.5 rounded-lg bg-purple-950/70 border border-purple-500/30 text-purple-300 text-xs font-medium flex items-center gap-1.5">
+                                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> App Creation
+                                </span>
+                                <span class="px-3 py-1.5 rounded-lg bg-purple-950/70 border border-purple-500/30 text-purple-300 text-xs font-medium flex items-center gap-1.5">
+                                    <i data-lucide="globe" class="w-3.5 h-3.5"></i> Web Development
+                                </span>
+                                <span class="px-3 py-1.5 rounded-lg bg-purple-950/70 border border-purple-500/30 text-purple-300 text-xs font-medium flex items-center gap-1.5">
+                                    <i data-lucide="bot" class="w-3.5 h-3.5"></i> AI Making
+                                </span>
+                                <span class="px-3 py-1.5 rounded-lg bg-purple-950/70 border border-purple-500/30 text-purple-300 text-xs font-medium flex items-center gap-1.5">
+                                    <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Robotics
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. LANGUAGES & PROFICIENCY ==================== -->
+    <section id="skills" class="py-24 bg-zinc-950/50 border-y border-purple-900/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center text-center mb-14">
+                <span class="text-purple-400 font-mono text-sm tracking-wider uppercase mb-2">// 02. TECH STACK</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">Languages &amp; Proficiency</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-violet-400 rounded-full mt-4"></div>
+            </div>
+
+            <!-- Language Cards Grid -->
+            <div id="languages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Populated dynamically via JS for clean, maintainable structure -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. CODING PROJECTS (FILTERABLE GALLERY) ==================== -->
+    <section id="projects" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center text-center mb-12">
+                <span class="text-purple-400 font-mono text-sm tracking-wider uppercase mb-2">// 03. PORTFOLIO</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">Featured Projects</h2>
+                <p class="text-zinc-400 mt-3 max-w-xl text-sm sm:text-base">
+                    20 curated builds spanning game engines, native mobile apps, modern web architectures, and physical robotics.
+                </p>
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-violet-400 rounded-full mt-4"></div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" role="tablist">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl font-medium text-sm transition-all bg-purple-600 text-white shadow-[0_0_20px_rgba(124,58,237,0.4)]">
+                    All Projects (20)
+                </button>
+                <button data-filter="Gaming" class="filter-btn px-5 py-2.5 rounded-xl font-medium text-sm transition-all glass-card text-zinc-300 hover:text-white flex items-center gap-2">
+                    <i data-lucide="gamepad-2" class="w-4 h-4 text-purple-400"></i> Gaming (5)
+                </button>
+                <button data-filter="Apps" class="filter-btn px-5 py-2.5 rounded-xl font-medium text-sm transition-all glass-card text-zinc-300 hover:text-white flex items-center gap-2">
+                    <i data-lucide="smartphone" class="w-4 h-4 text-purple-400"></i> Apps (5)
+                </button>
+                <button data-filter="Web" class="filter-btn px-5 py-2.5 rounded-xl font-medium text-sm transition-all glass-card text-zinc-300 hover:text-white flex items-center gap-2">
+                    <i data-lucide="globe" class="w-4 h-4 text-purple-400"></i> Web (5)
+                </button>
+                <button data-filter="Robotics" class="filter-btn px-5 py-2.5 rounded-xl font-medium text-sm transition-all glass-card text-zinc-300 hover:text-white flex items-center gap-2">
+                    <i data-lucide="cpu" class="w-4 h-4 text-purple-400"></i> Robotics (5)
+                </button>
+            </div>
+
+            <!-- Projects Grouped by Category (Each Category in Its Own Single Row) -->
+            <div id="projects-grid" class="space-y-12">
+                <!-- Populated dynamically via JS with 4 dedicated category rows (5 cards per row) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. CODING TOOLS & ECOSYSTEM ==================== -->
+    <section id="tools" class="py-24 bg-zinc-950/50 border-t border-purple-900/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center text-center mb-14">
+                <span class="text-purple-400 font-mono text-sm tracking-wider uppercase mb-2">// 04. WORKFLOW</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">Coding Tools &amp; Ecosystem</h2>
+                <p class="text-zinc-400 mt-3 max-w-xl text-sm sm:text-base">
+                    The IDEs, engines, cloud platforms, and design suites powering my daily development pipeline.
+                </p>
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-violet-400 rounded-full mt-4"></div>
+            </div>
+
+            <!-- Tools Grid -->
+            <div id="tools-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. SOCIALS & FOOTER ==================== -->
+    <footer id="socials" class="pt-20 pb-12 border-t border-purple-900/30 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <span class="text-purple-400 font-mono text-sm tracking-wider uppercase mb-2">// 05. CONNECT</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">Join My Network</h2>
+                <p class="text-zinc-400 mt-2 text-sm sm:text-base">Follow my coding tutorials, open-source repositories, and devlogs.</p>
+            </div>
+
+            <!-- Social Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                <!-- YouTube -->
+                <a href="https://youtube.com/@warren-codes" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center justify-between group">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 group-hover:bg-red-500 group-hover:text-white transition-all">
+                            <i data-lucide="youtube" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white group-hover:text-purple-300 transition-colors">YouTube</h3>
+                            <p class="font-mono text-xs text-zinc-400">@warren-codes</p>
+                        </div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-5 h-5 text-zinc-500 group-hover:text-purple-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/warren-develops" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex items-center justify-between group">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                            <i data-lucide="github" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white group-hover:text-purple-300 transition-colors">GitHub</h3>
+                            <p class="font-mono text-xs text-zinc-400">@warren-develops</p>
+                        </div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-5 h-5 text-zinc-500 group-hover:text-purple-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                </a>
+
+                <!-- Instagram (Disabled / Coming Soon) -->
+                <div class="rounded-2xl p-6 bg-zinc-900/40 border border-zinc-800/80 flex items-center justify-between opacity-75 cursor-not-allowed select-none">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-zinc-800/80 border border-zinc-700/50 flex items-center justify-center text-zinc-500">
+                            <i data-lucide="instagram" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-zinc-400">Instagram</h3>
+                            <p class="font-mono text-xs text-zinc-500">N/A</p>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-400 font-mono text-[11px] uppercase tracking-wider">
+                        Coming Soon
+                    </span>
+                </div>
+            </div>
+
+            <!-- Copyright & Bottom Bar -->
+            <div class="pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono">
+                <p>&copy; 2026 Warren Adrian. Crafted with precision &amp; purple neon.</p>
+                <p>Built with Tailwind CSS &amp; Three.js</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE PROJECT PREVIEW MODAL ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card max-w-lg w-full rounded-2xl overflow-hidden border border-purple-500/40 animate-fadeIn">
+            <div id="modal-banner" class="h-44 relative flex items-center justify-center overflow-hidden">
+                <!-- Dynamic Visual Header -->
+            </div>
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="modal-category" class="px-2.5 py-1 rounded-md bg-purple-950 border border-purple-500/40 text-purple-300 font-mono text-xs"></span>
+                    <button id="close-modal-btn" class="p-1.5 rounded-lg bg-zinc-800/80 text-zinc-400 hover:text-white">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <h3 id="modal-title" class="text-2xl font-bold text-white mb-3"></h3>
+                <p id="modal-desc" class="text-zinc-300 text-sm leading-relaxed mb-5"></p>
+                <div id="modal-tags" class="flex flex-wrap gap-2 mb-6"></div>
+                <div class="flex justify-end">
+                    <button id="modal-done-btn" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-medium transition-colors">
+                        Close Preview
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Initialize Lucide Icons
+            lucide.createIcons();
+
+            // 2. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // 3. Dynamic Typing Effect in Hero
+            const roles = [
+                "Game Developer",
+                "App Creator",
+                "Web Developer",
+                "AI Maker",
+                "Robotics Enthusiast"
+            ];
+            let roleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const typingElement = document.getElementById('typing-text');
+
+            function typeLoop() {
+                const currentRole = roles[roleIndex];
+                if (isDeleting) {
+                    typingElement.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingElement.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typeSpeed = isDeleting ? 45 : 95;
+
+                if (!isDeleting && charIndex === currentRole.length) {
+                    typeSpeed = 1800; // Pause at full word
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    typeSpeed = 400;
+                }
+
+                setTimeout(typeLoop, typeSpeed);
+            }
+            typeLoop();
+
+            // 4. Three.js Interactive 3D Hero Background
+            function initThreeJS() {
+                const container = document.getElementById('three-canvas-container');
+                if (!container || typeof THREE === 'undefined') return;
+
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+                camera.position.z = 5.5;
+
+                const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                container.appendChild(renderer.domElement);
+
+                // Central Wireframe Icosahedron
+                const geoIcosa = new THREE.IcosahedronGeometry(2.1, 1);
+                const matWire = new THREE.MeshBasicMaterial({
+                    color: 0x9333ea,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.35
+                });
+                const icosaMesh = new THREE.Mesh(geoIcosa, matWire);
+                scene.add(icosaMesh);
+
+                // Inner Core Octahedron
+                const geoOcta = new THREE.OctahedronGeometry(1.1, 0);
+                const matCore = new THREE.MeshBasicMaterial({
+                    color: 0xc084fc,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.5
+                });
+                const octaMesh = new THREE.Mesh(geoOcta, matCore);
+                scene.add(octaMesh);
+
+                // Floating Particle Field
+                const particlesCount = 260;
+                const posArray = new Float32Array(particlesCount * 3);
+                for (let i = 0; i < particlesCount * 3; i++) {
+                    posArray[i] = (Math.random() - 0.5) * 14;
+                }
+                const particlesGeo = new THREE.BufferGeometry();
+                particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+                const particlesMat = new THREE.PointsMaterial({
+                    size: 0.04,
+                    color: 0xc084fc,
+                    transparent: true,
+                    opacity: 0.75
+                });
+                const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+                scene.add(particlesMesh);
+
+                // Mouse Parallax Interaction
+                let mouseX = 0;
+                let mouseY = 0;
+                window.addEventListener('mousemove', (e) => {
+                    mouseX = (e.clientX / window.innerWidth - 0.5) * 1.2;
+                    mouseY = (e.clientY / window.innerHeight - 0.5) * 1.2;
+                });
+
+                // Animation Loop
+                function animate() {
+                    requestAnimationFrame(animate);
+
+                    icosaMesh.rotation.y += 0.003;
+                    icosaMesh.rotation.x += 0.0015;
+
+                    octaMesh.rotation.y -= 0.006;
+                    octaMesh.rotation.z += 0.004;
+
+                    particlesMesh.rotation.y += 0.0008;
+
+                    // Smooth camera/mesh reaction to mouse
+                    icosaMesh.position.x += (mouseX * 0.6 - icosaMesh.position.x) * 0.05;
+                    icosaMesh.position.y += (-mouseY * 0.6 - icosaMesh.position.y) * 0.05;
+                    octaMesh.position.copy(icosaMesh.position);
+
+                    renderer.render(scene, camera);
+                }
+                animate();
+
+                // Responsive Resize
+                window.addEventListener('resize', () => {
+                    if (!container) return;
+                    camera.aspect = container.clientWidth / container.clientHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(container.clientWidth, container.clientHeight);
+                });
+            }
+            initThreeJS();
+
+            // 5. Languages & Proficiency Data + Cards
+            const languagesData = [
+                { name: 'JSON', percent: 100, icon: 'devicon-json-plain colored', badge: 'Data & Config' },
+                { name: 'HTML', percent: 90, icon: 'devicon-html5-plain colored', badge: 'Semantic Web' },
+                { name: 'CSS', percent: 90, icon: 'devicon-css3-plain colored', badge: 'UI & Animations' },
+                { name: 'JavaScript (JS)', percent: 85, icon: 'devicon-javascript-plain colored', badge: 'ES6+ / Logic' },
+                { name: 'React', percent: 80, icon: 'devicon-react-original colored', badge: 'Component UI' },
+                { name: 'Python (PY)', percent: 65, icon: 'devicon-python-plain colored', badge: 'AI & Scripting' },
+                { name: 'SQL', percent: 65, icon: 'devicon-postgresql-plain colored', badge: 'Databases' },
+                { name: 'Batch', percent: 50, icon: 'devicon-windows11-original text-purple-400', badge: 'CLI Automation' }
+            ];
+
+            const languagesGrid = document.getElementById('languages-grid');
+            languagesData.forEach(lang => {
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-xl p-4 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-2xl">
+                                <i class="${lang.icon}"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-sm">${lang.name}</h3>
+                                <span class="text-[11px] font-mono text-zinc-400">${lang.badge}</span>
+                            </div>
+                        </div>
+                        <span class="font-mono font-bold text-purple-400 text-sm">${lang.percent}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800/80">
+                        <div class="progress-bar-fill h-full rounded-full transition-all duration-1000" style="width: ${lang.percent}%"></div>
+                    </div>
+                `;
+                languagesGrid.appendChild(card);
+            });
+
+            // 6. Projects Data (20 Total: 5 Gaming, 5 Apps, 5 Web, 5 Robotics)
+            // High-resolution Unsplash environment photography tailored to Godot, Android Studio, VS Code, and Robotics
+            const environmentImages = {
+                Gaming: [
+                    'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?auto=format&fit=crop&w=800&q=80'
+                ],
+                Apps: [
+                    'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&w=800&q=80'
+                ],
+                Web: [
+                    'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80'
+                ],
+                Robotics: [
+                    'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=800&q=80'
+                ]
+            };
+
+            function getEnvironmentVisual(category, index, title) {
+                const themes = {
+                    Gaming: {
+                        gradient: 'from-indigo-950 via-purple-900 to-fuchsia-950',
+                        badge: 'GODOT ENGINE 4.x',
+                        icon: 'devicon-godot-plain colored',
+                        imageUrl: environmentImages.Gaming[index % environmentImages.Gaming.length]
+                    },
+                    Apps: {
+                        gradient: 'from-emerald-950 via-teal-950 to-zinc-900',
+                        badge: 'ANDROID STUDIO',
+                        icon: 'devicon-androidstudio-plain colored',
+                        imageUrl: environmentImages.Apps[index % environmentImages.Apps.length]
+                    },
+                    Web: {
+                        gradient: 'from-violet-950 via-purple-950 to-slate-900',
+                        badge: 'VS CODE // BROWSER',
+                        icon: 'devicon-vscode-plain colored',
+                        imageUrl: environmentImages.Web[index % environmentImages.Web.length]
+                    },
+                    Robotics: {
+                        gradient: 'from-cyan-950 via-slate-900 to-purple-950',
+                        badge: 'ARDUINO / RASPBERRY PI',
+                        icon: 'devicon-arduino-plain colored',
+                        imageUrl: environmentImages.Robotics[index % environmentImages.Robotics.length]
+                    }
+                };
+                return themes[category];
+            }
+
+            const projectsData = [
+                // 5 Gaming Projects (Godot Engine)
+                {
+                    category: 'Gaming',
+                    title: 'Neon Drift: Cyber-Run',
+                    desc: 'High-speed 3D synthwave endless racer built in Godot 4 with procedural track generation and shader glow.',
+                    tags: ['Godot 4', 'GDScript', 'GLSL Shaders']
+                },
+                {
+                    category: 'Gaming',
+                    title: 'Pixel Knight Chronicles',
+                    desc: '2D action-platformer featuring custom state-machine combat, dynamic lighting, and retro chiptune audio.',
+                    tags: ['Godot', '2D Physics', 'Pixel Art']
+                },
+                {
+                    category: 'Gaming',
+                    title: 'Aether Arena FPS',
+                    desc: 'Fast-paced low-poly multiplayer arena shooter with grappling hook mechanics and rigid-body physics.',
+                    tags: ['Godot 3D', 'Multiplayer', 'GDScript']
+                },
+                {
+                    category: 'Gaming',
+                    title: 'Dungeon Architect Roguelike',
+                    desc: 'Top-down dungeon crawler utilizing BSP tree algorithms to generate infinite rooms, loot, and AI enemies.',
+                    tags: ['Godot', 'Procedural Gen', 'JSON']
+                },
+                {
+                    category: 'Gaming',
+                    title: 'Orbital Colony Sim',
+                    desc: 'Resource management and space-station builder where players balance oxygen, power grids, and asteroid mining.',
+                    tags: ['Godot UI', 'Simulation', 'State Logic']
+                },
+
+                // 5 Apps Projects (Android Studio)
+                {
+                    category: 'Apps',
+                    title: 'PulseTask AI Planner',
+                    desc: 'Smart student productivity and homework organizer with automated priority sorting and dark Material You UI.',
+                    tags: ['Android Studio', 'Kotlin', 'SQLite']
+                },
+                {
+                    category: 'Apps',
+                    title: 'DevPocket Code Snippets',
+                    desc: 'Offline mobile syntax-highlighted snippet vault and JSON formatter designed for developers on the go.',
+                    tags: ['Android SDK', 'JSON', 'Material 3']
+                },
+                {
+                    category: 'Apps',
+                    title: 'HydroTrack Smart Reminder',
+                    desc: 'Minimalist hydration and focus timer app featuring home-screen widgets and custom notification channels.',
+                    tags: ['Android Studio', 'Java/Kotlin', 'UI/UX']
+                },
+                {
+                    category: 'Apps',
+                    title: 'CryptoPulse Live Ticker',
+                    desc: 'Real-time market tracker consuming REST APIs to display interactive sparkline charts and price alerts.',
+                    tags: ['Android', 'REST API', 'JSON']
+                },
+                {
+                    category: 'Apps',
+                    title: 'BotRemote BLE Controller',
+                    desc: 'Custom Bluetooth Low Energy gamepad app built to wirelessly pilot Arduino and ESP32 robotic rovers.',
+                    tags: ['Android BLE', 'Hardware Link', 'UX']
+                },
+
+                // 5 Web Projects (VS Code / Modern Browser)
+                {
+                    category: 'Web',
+                    title: 'SynthFlow SaaS Dashboard',
+                    desc: 'Responsive analytics workspace with real-time Chart.js telemetry, glassmorphic cards, and role auth.',
+                    tags: ['React', 'Tailwind CSS', 'Chart.js']
+                },
+                {
+                    category: 'Web',
+                    title: 'NeuralChat Web Studio',
+                    desc: 'Sleek browser interface for conversational AI prompts with markdown rendering, code copy, and local history.',
+                    tags: ['JavaScript', 'HTML/CSS', 'AI API']
+                },
+                {
+                    category: 'Web',
+                    title: 'JSONForge Schema Validator',
+                    desc: 'Developer utility web app that beautifies, minifies, diffs, and validates complex JSON payloads instantly.',
+                    tags: ['JS ES6+', 'JSON', 'Tailwind']
+                },
+                {
+                    category: 'Web',
+                    title: 'CloudDrop File Portal',
+                    desc: 'Encrypted drag-and-drop file sharing web application backed by Supabase storage and expiring links.',
+                    tags: ['React', 'Supabase', 'SQL']
+                },
+                {
+                    category: 'Web',
+                    title: 'CyberDeck Portfolio v2',
+                    desc: 'Interactive 3D developer showcase powered by Three.js WebGL shaders and ultra-fast static deployment.',
+                    tags: ['Three.js', 'HTML5', 'CSS3']
+                },
+
+                // 5 Robotics Projects (Arduino / Raspberry Pi)
+                {
+                    category: 'Robotics',
+                    title: 'Autonomous LiDAR Rover',
+                    desc: '4WD obstacle-avoiding rover powered by Raspberry Pi and ultrasonic/LiDAR sensors with live SLAM mapping.',
+                    tags: ['Raspberry Pi', 'Python', 'Sensors']
+                },
+                {
+                    category: 'Robotics',
+                    title: '6-DOF Servo Robotic Arm',
+                    desc: 'Desktop articulated robotic arm controlled via inverse kinematics and serial JSON commands from PC.',
+                    tags: ['Arduino', 'C++', 'Kinematics']
+                },
+                {
+                    category: 'Robotics',
+                    title: 'VisionTrack AI Pan-Tilt Turret',
+                    desc: 'Raspberry Pi camera mount running OpenCV face and color tracking to smoothly follow moving targets.',
+                    tags: ['Raspberry Pi', 'Python AI', 'OpenCV']
+                },
+                {
+                    category: 'Robotics',
+                    title: 'SmartGrid Home Telemetry',
+                    desc: 'ESP32/Arduino IoT sensor array monitoring room temperature, air quality, and automated relay switches.',
+                    tags: ['Arduino IDE', 'IoT', 'JSON']
+                },
+                {
+                    category: 'Robotics',
+                    title: 'Hexapod Spider Walker',
+                    desc: '18-servo six-legged walking robot programmed with tripod gait algorithms and gyroscopic stabilization.',
+                    tags: ['Microcontrollers', 'Robotics', 'PWM']
+                }
+            ];
+
+            const projectsGrid = document.getElementById('projects-grid');
+            const categoryOrder = [
+                { key: 'Gaming', label: 'Gaming Development', subtitle: 'Godot Engine 2D & 3D Worlds', icon: 'gamepad-2' },
+                { key: 'Apps', label: 'Mobile Applications', subtitle: 'Android Studio & Native Utilities', icon: 'smartphone' },
+                { key: 'Web', label: 'Web Development', subtitle: 'Modern Full-Stack & Interactive UIs', icon: 'globe' },
+                { key: 'Robotics', label: 'Robotics & Hardware', subtitle: 'Arduino, Raspberry Pi & Embedded Systems', icon: 'cpu' }
+            ];
+
+            function renderProjects(filter = 'all') {
+                projectsGrid.innerHTML = '';
+                const visibleCategories = filter === 'all'
+                    ? categoryOrder
+                    : categoryOrder.filter(c => c.key === filter);
+
+                visibleCategories.forEach(catInfo => {
+                    const catProjects = projectsData.filter(p => p.category === catInfo.key);
+
+                    // Single container div for this category
+                    const categoryContainer = document.createElement('div');
+                    categoryContainer.className = 'glass-card rounded-2xl p-5 sm:p-6 border border-purple-500/20';
+
+                    // Category Row Header
+                    const headerHtml = `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-zinc-800/80">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-purple-950/80 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                                    <i data-lucide="${catInfo.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">${catInfo.label}</h3>
+                                    <p class="text-xs font-mono text-zinc-400">${catInfo.subtitle}</p>
+                                </div>
+                            </div>
+                            <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-purple-950/60 border border-purple-500/30 text-purple-300 font-mono text-xs">
+                                ${catProjects.length} Projects &bull; 1 Row
+                            </span>
+                        </div>
+                    `;
+                    categoryContainer.innerHTML = headerHtml;
+
+                    // Single Row Wrapper (5 projects arranged side-by-side in 1 row)
+                    const singleRowWrapper = document.createElement('div');
+                    singleRowWrapper.className = 'category-row-scroll flex lg:grid lg:grid-cols-5 gap-4 overflow-x-auto pb-2 lg:pb-0 snap-x snap-mandatory';
+
+                    catProjects.forEach((proj, idx) => {
+                        const visual = getEnvironmentVisual(proj.category, idx, proj.title);
+                        const card = document.createElement('article');
+                        card.className = 'min-w-[260px] sm:min-w-[280px] lg:min-w-0 snap-start bg-zinc-900/75 border border-zinc-800/90 hover:border-purple-400/50 rounded-xl overflow-hidden flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(124,58,237,0.2)]';
+                        card.innerHTML = `
+                            <div>
+                                <!-- Environment Photography Banner -->
+                                <div class="h-32 bg-gradient-to-br ${visual.gradient} relative overflow-hidden border-b border-purple-500/20">
+                                    <img 
+                                        src="${visual.imageUrl}" 
+                                        alt="${proj.title} - ${visual.badge}" 
+                                        loading="lazy"
+                                        onerror="this.style.display='none'"
+                                        class="w-full h-full object-cover opacity-80 group-hover:scale-110 group-hover:opacity-95 transition-all duration-500"
+                                    />
+                                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/25 to-transparent"></div>
+                                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/80 backdrop-blur-md border border-white/10 font-mono text-[9px] tracking-wider text-zinc-200 flex items-center gap-1.5">
+                                        <i class="${visual.icon} text-xs"></i>
+                                        <span>${visual.badge}</span>
+                                    </span>
+                                </div>
+
+                                <!-- Card Body -->
+                                <div class="p-4">
+                                    <h4 class="text-base font-bold text-white group-hover:text-purple-400 transition-colors mb-1.5 line-clamp-1">
+                                        ${proj.title}
+                                    </h4>
+                                    <p class="text-zinc-400 text-xs leading-relaxed line-clamp-3 mb-3">
+                                        ${proj.desc}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Card Footer Tags -->
+                            <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2 border-t border-zinc-800/60">
+                                <div class="flex flex-wrap gap-1">
+                                    ${proj.tags.map(tag => `<span class="px-1.5 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-purple-300 font-mono text-[10px]">${tag}</span>`).join('')}
+                                </div>
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-zinc-500 group-hover:text-purple-400 shrink-0 transition-colors"></i>
+                            </div>
+                        `;
+
+                        // Click to open detailed preview modal
+                        card.addEventListener('click', () => openProjectModal(proj, visual));
+                        singleRowWrapper.appendChild(card);
+                    });
+
+                    categoryContainer.appendChild(singleRowWrapper);
+                    projectsGrid.appendChild(categoryContainer);
+                });
+
+                lucide.createIcons();
+            }
+
+            // Initial render of all 20 projects
+            renderProjects('all');
+
+            // Filter Button Handlers
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-purple-600', 'text-white', 'shadow-[0_0_20px_rgba(124,58,237,0.4)]');
+                        b.classList.add('glass-card', 'text-zinc-300');
+                    });
+                    btn.classList.remove('glass-card', 'text-zinc-300');
+                    btn.classList.add('bg-purple-600', 'text-white', 'shadow-[0_0_20px_rgba(124,58,237,0.4)]');
+                    renderProjects(btn.dataset.filter);
+                });
+            });
+
+            // Project Modal Logic
+            const modal = document.getElementById('project-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalDoneBtn = document.getElementById('modal-done-btn');
+
+            function openProjectModal(proj, visual) {
+                const banner = document.getElementById('modal-banner');
+                banner.className = `h-48 bg-gradient-to-br ${visual.gradient} relative flex items-center justify-center overflow-hidden border-b border-purple-500/30`;
+                banner.innerHTML = `
+                    <img 
+                        src="${visual.imageUrl}" 
+                        alt="${proj.title}" 
+                        onerror="this.style.display='none'"
+                        class="w-full h-full object-cover opacity-85"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-transparent to-zinc-950/30"></div>
+                `;
+
+                document.getElementById('modal-category').textContent = `${proj.category} // ${visual.badge}`;
+                document.getElementById('modal-title').textContent = proj.title;
+                document.getElementById('modal-desc').textContent = proj.desc;
+                document.getElementById('modal-tags').innerHTML = proj.tags
+                    .map(t => `<span class="px-3 py-1 rounded-lg bg-purple-950/70 border border-purple-500/30 text-purple-300 font-mono text-xs">${t}</span>`)
+                    .join('');
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeProjectModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            closeModalBtn.addEventListener('click', closeProjectModal);
+            modalDoneBtn.addEventListener('click', closeProjectModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeProjectModal();
+            });
+
+            // 7. Coding Tools & Ecosystem Grid
+            const toolsData = [
+                // Provided Tools
+                { name: 'VS Code', role: 'Code Editor', icon: 'devicon-vscode-plain colored' },
+                { name: 'CodePen', role: 'Frontend Sandbox', icon: 'devicon-codepen-original text-white' },
+                { name: 'OneCompiler', role: 'Cloud Compiler', customSvg: `<svg class="w-7 h-7 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>` },
+                { name: 'Dribbble', role: 'UI Inspiration', customSvg: `<svg class="w-7 h-7 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94"/><path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32"/><path d="M8.56 2.75c4.37 6 6 9.42 8 17.72"/></svg>` },
+                { name: 'GitHub', role: 'Code Hosting', icon: 'devicon-github-original text-white' },
+                { name: 'Vercel', role: 'Edge Deployment', icon: 'devicon-vercel-original text-white' },
+                { name: 'Supabase', role: 'Backend & DB', icon: 'devicon-supabase-plain colored' },
+                { name: 'Netlify', role: 'Web Hosting', icon: 'devicon-netlify-plain colored' },
+                { name: 'Appwrite', role: 'BaaS Platform', icon: 'devicon-appwrite-plain colored' },
+                // Additional Relevant Tools
+                { name: 'Godot Engine', role: '2D/3D Game Dev', icon: 'devicon-godot-plain colored' },
+                { name: 'Android Studio', role: 'Mobile IDE', icon: 'devicon-androidstudio-plain colored' },
+                { name: 'Git', role: 'Version Control', icon: 'devicon-git-plain colored' },
+                { name: 'Figma', role: 'UI/UX Prototyping', icon: 'devicon-figma-plain colored' },
+                { name: 'Arduino IDE', role: 'Robotics & IoT', icon: 'devicon-arduino-plain colored' },
+                { name: 'Docker', role: 'Containers', icon: 'devicon-docker-plain colored' }
+            ];
+
+            const toolsGrid = document.getElementById('tools-grid');
+            toolsData.forEach(tool => {
+                const toolCard = document.createElement('div');
+                toolCard.className = 'glass-card rounded-xl p-4 flex flex-col items-center text-center group';
+                const iconHtml = tool.icon 
+                    ? `<i class="${tool.icon} text-3xl group-hover:scale-110 transition-transform"></i>`
+                    : `<div class="group-hover:scale-110 transition-transform">${tool.customSvg}</div>`;
+
+                toolCard.innerHTML = `
+                    <div class="w-12 h-12 rounded-xl bg-zinc-900/90 border border-zinc-800 group-hover:border-purple-500/40 flex items-center justify-center mb-3 transition-colors">
+                        ${iconHtml}
+                    </div>
+                    <h3 class="font-semibold text-white text-sm group-hover:text-purple-300 transition-colors">${tool.name}</h3>
+                    <span class="text-[11px] font-mono text-zinc-500 mt-0.5">${tool.role}</span>
+                `;
+                toolsGrid.appendChild(toolCard);
+            });
+        });
+    </script>
+</body>
+</html>
